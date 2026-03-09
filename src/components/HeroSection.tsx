@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import badderLogo from "@/assets/badder_logo_blanco_sin_fondo.png";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,41 +21,19 @@ export default function HeroSection() {
 
   return (
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
-      {/* Corner metadata */}
-      <div className="absolute left-[120px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>2024 | LA PLATA, BUENOS AIRES, ARG</div>
-      <div className="absolute right-[120px] font-mono-tight text-muted-foreground hidden md:block" style={{ top: '1rem' }}>FLOOR/001</div>
-
-      {/* Tilted wireframe + text */}
-      <div
-        className="relative w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px]"
+      {/* Centered PNG logo */}
+      <motion.img
+        src={badderLogo}
+        alt="Badder"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[280px] sm:max-w-[360px] md:max-w-[430px] w-full h-auto select-none"
         style={{
-          transform: `translate(${mouse.x * 8}px, ${mouse.y * 8}px)`,
+          transform: `translate(${mouse.x * 10}px, ${mouse.y * 10}px)`,
           transition: "transform 0.15s ease-out",
         }}
-      >
-        {/* Rotated frame only */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
-          animate={{ opacity: 1, scale: 1, rotate: -10 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 border border-foreground/30"
-        />
-
-        {/* Horizontal text (not rotated) */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute inset-0 flex items-center justify-center font-serif text-lg tracking-wider text-foreground select-none"
-          style={{
-            fontSize: 'clamp(3.5rem, 8vw, 6rem)',
-            transform: `translate(${mouse.x * 12}px, ${mouse.y * 12}px)`,
-            transition: "transform 0.12s ease-out",
-          }}
-        >
-          Badder
-        </motion.h1>
-      </div>
+      />
 
       {/* Scroll indicator */}
       <motion.div
