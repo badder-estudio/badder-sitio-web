@@ -22,7 +22,7 @@ export default function HeroSection() {
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
       {/* Corner metadata */}
       <div className="absolute left-[120px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>2024 | LA PLATA, BUENOS AIRES, ARG</div>
-      <div className="absolute right-[120px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>FLOOR/001</div>
+      <div className="absolute right-[120px] font-mono-tight text-muted-foreground hidden md:block" style={{ top: '1rem' }}>FLOOR/001</div>
 
       {/* Tilted wireframe + text */}
       <div
