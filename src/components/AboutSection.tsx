@@ -62,13 +62,13 @@ export default function AboutSection() {
             <img src={badderLogo} alt="Badder sunburst logo" className="relative z-0 w-full max-w-md" />
             
             {/* Stacked emerging images — in front, fanning out from bottom */}
-            <div className="absolute z-20 -bottom-12 left-1/2 -translate-x-[200%] w-[130px] h-[170px] bg-muted border border-foreground/10 rotate-[-5deg] shadow-lg overflow-hidden">
+            <div className="absolute z-20 -bottom-12 left-1/2 -translate-x-[150%] w-[130px] h-[170px] bg-muted border border-foreground/10 rotate-[-5deg] shadow-lg overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
             <div className="absolute z-30 -bottom-14 left-1/2 -translate-x-1/2 w-[140px] h-[180px] bg-muted border border-foreground/10 rotate-[0deg] shadow-xl overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
-            <div className="absolute z-20 -bottom-12 left-1/2 translate-x-[100%] w-[125px] h-[165px] bg-muted border border-foreground/10 rotate-[5deg] shadow-lg overflow-hidden">
+            <div className="absolute z-20 -bottom-12 left-1/2 translate-x-[50%] w-[125px] h-[165px] bg-muted border border-foreground/10 rotate-[5deg] shadow-lg overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
           </div>
