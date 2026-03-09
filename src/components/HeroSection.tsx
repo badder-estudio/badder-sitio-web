@@ -6,8 +6,8 @@ export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 150, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 150, damping: 20 });
+  const springX = useSpring(mouseX, { stiffness: 60, damping: 30 });
+  const springY = useSpring(mouseY, { stiffness: 60, damping: 30 });
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {
@@ -15,8 +15,8 @@ export default function HeroSection() {
       const rect = containerRef.current.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      mouseX.set(nx * 12);
-      mouseY.set(ny * 12);
+      mouseX.set(nx * 4);
+      mouseY.set(ny * 4);
     };
     window.addEventListener("mousemove", handleMove);
     return () => window.removeEventListener("mousemove", handleMove);
