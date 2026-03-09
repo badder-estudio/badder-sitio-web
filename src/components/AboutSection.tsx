@@ -58,17 +58,17 @@ export default function AboutSection() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="relative flex items-center justify-center">
           
-          <div className="relative border border-foreground/20 p-4 rotate-2">
-            <img src={badderLogo} alt="Badder sunburst logo" className="relative z-10 w-full max-w-md" />
+          <div className="relative border border-foreground/20 p-4 rotate-2 mb-16">
+            <img src={badderLogo} alt="Badder sunburst logo" className="relative z-0 w-full max-w-md" />
             
-            {/* Stacked emerging images */}
-            <div className="absolute -bottom-6 left-4 z-[5] w-28 h-36 bg-muted border border-foreground/10 rotate-[-6deg] shadow-lg overflow-hidden">
+            {/* Stacked emerging images — in front, fanning out from bottom */}
+            <div className="absolute z-20 -bottom-12 left-1/2 -translate-x-[120%] w-[130px] h-[170px] bg-muted border border-foreground/10 rotate-[-5deg] shadow-lg overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-[4] w-32 h-40 bg-muted border border-foreground/10 rotate-[3deg] shadow-lg overflow-hidden">
+            <div className="absolute z-30 -bottom-14 left-1/2 -translate-x-1/2 w-[140px] h-[180px] bg-muted border border-foreground/10 rotate-[0deg] shadow-xl overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
-            <div className="absolute -bottom-5 right-6 z-[5] w-26 h-34 bg-muted border border-foreground/10 rotate-[8deg] shadow-lg overflow-hidden">
+            <div className="absolute z-20 -bottom-12 left-1/2 translate-x-[20%] w-[125px] h-[165px] bg-muted border border-foreground/10 rotate-[5deg] shadow-lg overflow-hidden">
               <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
             </div>
           </div>
