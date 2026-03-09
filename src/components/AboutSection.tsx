@@ -7,11 +7,11 @@ export default function AboutSection() {
       {/* Marquee */}
       <div className="overflow-hidden mb-20 border-y border-border py-4">
         <div className="flex whitespace-nowrap animate-marquee">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="font-serif text-5xl md:text-7xl tracking-wider text-foreground/10 mx-8">
-              HIGHWAY CREATURES • BADDER EXPERIENCE • SERIES NO-1 •
+          {Array.from({ length: 8 }).map((_, i) =>
+          <span key={i} className="font-serif text-5xl md:text-7xl tracking-wider text-foreground/10 mx-8">
+              2026 • BADDER EXPERIENCE • BUNKER 001 •
             </span>
-          ))}
+          )}
         </div>
       </div>
 
@@ -21,8 +21,8 @@ export default function AboutSection() {
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+          transition={{ duration: 0.6 }}>
+          
           <h2 className="font-serif text-6xl md:text-8xl mb-8 text-foreground leading-none">
             WHO<br />WE<br />ARE
           </h2>
@@ -45,25 +45,25 @@ export default function AboutSection() {
               <div className="font-serif text-2xl text-foreground">ARG</div>
             </div>
             <div>
-              <div className="font-mono-tight text-muted-foreground mb-1">SERIES</div>
-              <div className="font-serif text-2xl text-foreground">NO-1</div>
+              <div className="font-mono-tight text-muted-foreground mb-1">CITY</div>
+              <div className="font-serif text-2xl text-foreground">
+</div>
             </div>
           </div>
         </motion.div>
 
         {/* Right: image */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative flex items-center justify-center"
-        >
+        <motion.div initial={{ opacity: 0, x: 40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="relative flex items-center justify-center">
+          
           <div className="border border-foreground/20 p-4 rotate-2">
             <img src={badderLogo} alt="Badder sunburst logo" className="w-full max-w-md" />
           </div>
         </motion.div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
