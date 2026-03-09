@@ -15,9 +15,14 @@ export default function Navigation({ activeSection, onNavigate }: NavigationProp
     <>
       {/* Fixed nav bar */}
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 mix-blend-difference">
-        <button onClick={() => onNavigate("INDEX")} className="font-serif text-lg tracking-wider text-foreground">
-          Badder
-        </button>
+        <div className="flex items-center gap-4">
+          <button onClick={() => onNavigate("INDEX")} className="text-2xl tracking-wider text-foreground" style={{ fontFamily: "'Cinzel', serif", fontWeight: 900 }}>
+            Badder
+          </button>
+          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.15em] text-muted-foreground uppercase">
+            2024 | La Plata, Buenos Aires, ARG
+          </span>
+        </div>
 
         {/* Desktop nav */}
         <div className="hidden md:flex gap-8">
