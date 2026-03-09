@@ -41,7 +41,7 @@ export default function HeroSection() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="border border-foreground/30 w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] flex items-center justify-center"
           style={{
-            transform: `rotate(-3deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
+            transform: `rotate(-5deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
             transition: "transform 0.2s ease-out",
           }}
         />
