@@ -21,8 +21,8 @@ export default function HeroSection() {
   return (
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
       {/* Corner metadata */}
-      <div className="absolute top-4 left-[50px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>2024 | LA PLATA, BUENOS AIRES, ARG</div>
-      <div className="absolute top-4 right-[50px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>FLOOR/001</div>
+      <div className="absolute left-[120px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>2024 | LA PLATA, BUENOS AIRES, ARG</div>
+      <div className="absolute right-[120px] font-mono-tight text-muted-foreground hidden md:block" style={{ top: '1rem' }}>FLOOR/001</div>
 
       {/* Tilted wireframe + text */}
       <div
@@ -34,14 +34,10 @@ export default function HeroSection() {
       >
         {/* Rotated frame only */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
+          animate={{ opacity: 1, scale: 1, rotate: -10 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0 border border-foreground/30"
-          style={{
-            transform: `rotate(-10deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
-            transition: "transform 0.2s ease-out",
-          }}
         />
 
         {/* Horizontal text (not rotated) */}
