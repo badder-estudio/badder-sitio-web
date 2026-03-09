@@ -21,8 +21,8 @@ export default function HeroSection() {
   return (
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
       {/* Corner metadata */}
-      <div className="absolute top-6 left-6 font-mono-tight text-muted-foreground">2024 | LA PLATA, BUENOS AIRES, ARG</div>
-      <div className="absolute top-6 right-6 font-mono-tight text-muted-foreground">FLOOR/001</div>
+      <div className="absolute top-20 left-12 font-mono-tight text-muted-foreground">2024 | LA PLATA, BUENOS AIRES, ARG</div>
+      <div className="absolute top-20 right-12 font-mono-tight text-muted-foreground">FLOOR/001</div>
       <div className="absolute bottom-6 left-6 font-mono-tight text-muted-foreground">BADDER EXPERIENCE</div>
       <div className="absolute bottom-6 right-6 font-mono-tight text-muted-foreground">00:AM | CLOSE</div>
 
