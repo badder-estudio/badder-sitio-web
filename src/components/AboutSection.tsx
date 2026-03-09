@@ -46,8 +46,7 @@ export default function AboutSection() {
             </div>
             <div>
               <div className="font-mono-tight text-muted-foreground mb-1">CITY</div>
-              <div className="font-serif text-2xl text-foreground">
-</div>
+              <div className="font-serif text-2xl text-foreground">La Plata</div>
             </div>
           </div>
         </motion.div>
