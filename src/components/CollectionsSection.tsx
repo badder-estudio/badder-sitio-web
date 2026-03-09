@@ -56,8 +56,8 @@ export default function CollectionsSection() {
                   className="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 {/* Collection logo placeholder */}
-                <div className="absolute bottom-4 right-4 z-10 max-w-[120px] max-h-[80px] flex items-center justify-center">
-                  {/* Replace with <img src={col.logo} alt={col.name} className="w-full h-full object-contain" /> */}
+                <div className="absolute bottom-4 right-4 z-10 w-[120px] h-[80px] flex items-center justify-center border-2 border-dashed border-foreground/50 bg-foreground/10">
+                  <span className="font-mono text-[10px] text-foreground/50 tracking-wider">LOGO HERE</span>
                 </div>
               </div>
 
