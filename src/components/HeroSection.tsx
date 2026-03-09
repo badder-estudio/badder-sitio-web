@@ -34,14 +34,10 @@ export default function HeroSection() {
       >
         {/* Rotated frame only */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
+          animate={{ opacity: 1, scale: 1, rotate: -10 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0 border border-foreground/30"
-          style={{
-            transform: `rotate(-10deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
-            transition: "transform 0.2s ease-out",
-          }}
         />
 
         {/* Horizontal text (not rotated) */}
