@@ -1,27 +1,30 @@
 import { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import badderLogo from "@/assets/badder_logo_blanco_sin_fondo.png";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 150, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 150, damping: 20 });
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      setMouse({
-        x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
-        y: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
-      });
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      mouseX.set(nx * 12);
+      mouseY.set(ny * 12);
     };
     window.addEventListener("mousemove", handleMove);
     return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
+  }, [mouseX, mouseY]);
 
   return (
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
-      {/* Centered PNG logo */}
+      {/* Centered PNG logo with parallax */}
       <motion.img
         src={badderLogo}
         alt="Badder"
@@ -29,10 +32,7 @@ export default function HeroSection() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-[280px] sm:max-w-[360px] md:max-w-[430px] w-full h-auto select-none"
-        style={{
-          transform: `translate(${mouse.x * 10}px, ${mouse.y * 10}px)`,
-          transition: "transform 0.15s ease-out",
-        }}
+        style={{ x: springX, y: springY }}
       />
 
       {/* Scroll indicator */}
