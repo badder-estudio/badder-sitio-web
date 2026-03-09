@@ -21,45 +21,44 @@ export default function HeroSection() {
   return (
     <section ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden plastic-wrap">
       {/* Corner metadata */}
-      <div className="absolute top-20 left-12 font-mono-tight text-muted-foreground">2024 | LA PLATA, BUENOS AIRES, ARG</div>
-      <div className="absolute top-20 right-12 font-mono-tight text-muted-foreground">FLOOR/001</div>
-      <div className="absolute bottom-6 left-6 font-mono-tight text-muted-foreground">BADDER EXPERIENCE</div>
-      <div className="absolute bottom-6 right-6 font-mono-tight text-muted-foreground">00:AM | CLOSE</div>
+      <div className="absolute top-4 left-[50px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>2024 | LA PLATA, BUENOS AIRES, ARG</div>
+      <div className="absolute top-4 right-[50px] font-mono-tight text-muted-foreground" style={{ top: '1rem' }}>FLOOR/001</div>
 
       {/* Tilted wireframe + text */}
-      <motion.div
-        className="relative"
+      <div
+        className="relative w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px]"
         style={{
           transform: `translate(${mouse.x * 8}px, ${mouse.y * 8}px)`,
           transition: "transform 0.15s ease-out",
         }}
       >
-        {/* Tilted frame */}
+        {/* Rotated frame only */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="border border-foreground/30 w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] flex items-center justify-center"
+          className="absolute inset-0 border border-foreground/30"
           style={{
-            transform: `rotate(-5deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
+            transform: `rotate(-10deg) translate(${mouse.x * -4}px, ${mouse.y * -4}px)`,
             transition: "transform 0.2s ease-out",
           }}
         />
 
-        {/* Centered text */}
+        {/* Horizontal text (not rotated) */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute inset-0 flex items-center justify-center font-serif text-6xl sm:text-7xl md:text-8xl tracking-wide text-foreground select-none"
+          className="absolute inset-0 flex items-center justify-center font-serif text-lg tracking-wider text-foreground select-none"
           style={{
+            fontSize: 'clamp(3.5rem, 8vw, 6rem)',
             transform: `translate(${mouse.x * 12}px, ${mouse.y * 12}px)`,
             transition: "transform 0.12s ease-out",
           }}
         >
           Badder
         </motion.h1>
-      </motion.div>
+      </div>
 
       {/* Scroll indicator */}
       <motion.div
