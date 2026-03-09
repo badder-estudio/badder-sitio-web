@@ -55,9 +55,9 @@ export default function CollectionsSection() {
                   alt={col.name}
                   className="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                {/* Graffiti overlay */}
-                <div className="absolute bottom-4 right-4 font-serif text-red-aggressive text-3xl italic opacity-80 rotate-[-5deg]">
-                  badder.
+                {/* Collection logo placeholder */}
+                <div className="absolute bottom-4 right-4 z-10 max-w-[120px] max-h-[80px] flex items-center justify-center">
+                  {/* Replace with <img src={col.logo} alt={col.name} className="w-full h-full object-contain" /> */}
                 </div>
               </div>
 
