@@ -41,6 +41,7 @@ const Index = () => {
       <div ref={refs.video}><VideoSection /></div>
       <div ref={refs.photo}><PhotoSection /></div>
       <div ref={refs.collections}><CollectionsSection /></div>
+      <div ref={refs.credits}><CreditsSection /></div>
     </div>
   );
 };
