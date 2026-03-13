@@ -24,6 +24,7 @@ const Index = () => {
     video: useRef<HTMLDivElement>(null!),
     photo: useRef<HTMLDivElement>(null!),
     collections: useRef<HTMLDivElement>(null!),
+    credits: useRef<HTMLDivElement>(null!),
   };
 
   const handleNavigate = (section: string) => {
