@@ -13,6 +13,7 @@ const sectionMap: Record<string, string> = {
   VIDEO: "video",
   PHOTO: "photo",
   COLLECTIONS: "collections",
+  CREDITS: "credits",
 };
 
 const Index = () => {
