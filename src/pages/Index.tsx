@@ -5,6 +5,7 @@ import AboutSection from "@/components/AboutSection";
 import VideoSection from "@/components/VideoSection";
 import PhotoSection from "@/components/PhotoSection";
 import CollectionsSection from "@/components/CollectionsSection";
+import CreditsSection from "@/components/CreditsSection";
 
 const sectionMap: Record<string, string> = {
   INDEX: "hero",
@@ -12,6 +13,7 @@ const sectionMap: Record<string, string> = {
   VIDEO: "video",
   PHOTO: "photo",
   COLLECTIONS: "collections",
+  CREDITS: "credits",
 };
 
 const Index = () => {
@@ -22,6 +24,7 @@ const Index = () => {
     video: useRef<HTMLDivElement>(null!),
     photo: useRef<HTMLDivElement>(null!),
     collections: useRef<HTMLDivElement>(null!),
+    credits: useRef<HTMLDivElement>(null!),
   };
 
   const handleNavigate = (section: string) => {
@@ -38,6 +41,7 @@ const Index = () => {
       <div ref={refs.video}><VideoSection /></div>
       <div ref={refs.photo}><PhotoSection /></div>
       <div ref={refs.collections}><CollectionsSection /></div>
+      <div ref={refs.credits}><CreditsSection /></div>
     </div>
   );
 };
