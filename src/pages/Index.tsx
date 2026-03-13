@@ -5,6 +5,7 @@ import AboutSection from "@/components/AboutSection";
 import VideoSection from "@/components/VideoSection";
 import PhotoSection from "@/components/PhotoSection";
 import CollectionsSection from "@/components/CollectionsSection";
+import CreditsSection from "@/components/CreditsSection";
 
 const sectionMap: Record<string, string> = {
   INDEX: "hero",
