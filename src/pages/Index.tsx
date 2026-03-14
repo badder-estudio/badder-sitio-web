@@ -42,6 +42,13 @@ const Index = () => {
       <div ref={refs.photo}><PhotoSection /></div>
       <div ref={refs.collections}><CollectionsSection /></div>
       <div ref={refs.credits}><CreditsSection /></div>
+
+      {/* Footer */}
+      <div className="mt-32 border-t border-border pt-8 mx-6 md:mx-16 max-w-6xl lg:mx-auto flex flex-col md:flex-row justify-between gap-4 pb-12">
+        <span className="font-serif text-lg text-foreground">Badder</span>
+        <span className="font-mono-tight text-muted-foreground">© 2024 BADDER EXPERIENCE. ALL RIGHTS RESERVED.</span>
+        <span className="font-mono-tight text-muted-foreground">LA PLATA, ARG</span>
+      </div>
     </div>
   );
 };

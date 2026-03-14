@@ -79,12 +79,6 @@ export default function CollectionsSection() {
         ))}
       </div>
 
-      {/* Footer */}
-      <div className="mt-32 border-t border-border pt-8 max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-4">
-        <span className="font-serif text-lg text-foreground">Badder</span>
-        <span className="font-mono-tight text-muted-foreground">© 2024 BADDER EXPERIENCE. ALL RIGHTS RESERVED.</span>
-        <span className="font-mono-tight text-muted-foreground">LA PLATA, ARG</span>
-      </div>
     </section>
   );
 }
