@@ -15,8 +15,8 @@ export default function HeroSection() {
       const rect = containerRef.current.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      mouseX.set(nx * 4);
-      mouseY.set(ny * 4);
+      mouseX.set(nx * 7.5);
+      mouseY.set(ny * 7.5);
     };
     window.addEventListener("mousemove", handleMove);
     return () => window.removeEventListener("mousemove", handleMove);
