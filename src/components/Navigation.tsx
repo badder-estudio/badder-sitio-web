@@ -26,17 +26,23 @@ export default function Navigation({ activeSection, onNavigate }: NavigationProp
 
         {/* Desktop nav */}
         <div className="hidden md:flex gap-8">
-          {navItems.map((item) => (
-            <button
-              key={item}
-              onClick={() => onNavigate(item)}
-              className={`font-mono-tight tracking-[0.2em] transition-opacity duration-200 ${
-                activeSection === item ? "text-foreground opacity-100" : "text-foreground opacity-40 hover:opacity-80"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item;
+
+            return (
+              <button
+                key={item}
+                onClick={() => onNavigate(item)}
+                className={`font-mono-tight tracking-[0.2em] transition-all duration-200 ${
+                  isActive
+                    ? "text-foreground opacity-100 underline underline-offset-8 decoration-current"
+                    : "text-muted-foreground opacity-70 hover:text-foreground hover:opacity-100"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
         </div>
 
         {/* Mobile burger */}
