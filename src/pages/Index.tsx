@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import BadderForeverSection from "@/components/BadderForeverSection";
 import VideoSection from "@/components/VideoSection";
 import PhotoSection from "@/components/PhotoSection";
 import CollectionsSection from "@/components/CollectionsSection";
@@ -16,9 +17,15 @@ const sectionMap: Record<string, string> = {
   CREDITS: "credits",
 };
 
-const reverseSectionMap = Object.fromEntries(
-  Object.entries(sectionMap).map(([navItem, sectionId]) => [sectionId, navItem]),
-) as Record<string, string>;
+const reverseSectionMap: Record<string, string> = {
+  hero: "INDEX",
+  about: "ABOUT",
+  "badder-4ever": "ABOUT",
+  video: "VIDEO",
+  photo: "PHOTO",
+  collections: "COLLECTIONS",
+  credits: "CREDITS",
+};
 
 const observerThresholds = Array.from({ length: 11 }, (_, index) => index / 10);
 
@@ -27,6 +34,7 @@ const Index = () => {
 
   const heroRef = useRef<HTMLElement>(null);
   const aboutRef = useRef<HTMLElement>(null);
+  const badderForeverRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLElement>(null);
   const collectionsRef = useRef<HTMLElement>(null);
@@ -35,6 +43,7 @@ const Index = () => {
   const refs: Record<string, React.RefObject<HTMLElement>> = {
     hero: heroRef,
     about: aboutRef,
+    "badder-4ever": badderForeverRef,
     video: videoRef,
     photo: photoRef,
     collections: collectionsRef,
@@ -86,6 +95,7 @@ const Index = () => {
       <Navigation activeSection={activeSection} onNavigate={handleNavigate} />
       <section id="hero" ref={heroRef}><HeroSection /></section>
       <section id="about" ref={aboutRef}><AboutSection /></section>
+      <section id="badder-4ever" ref={badderForeverRef}><BadderForeverSection /></section>
       <section id="video" ref={videoRef}><VideoSection /></section>
       <section id="photo" ref={photoRef}><PhotoSection /></section>
       <section id="collections" ref={collectionsRef}><CollectionsSection /></section>
