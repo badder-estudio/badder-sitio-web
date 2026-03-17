@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -24,17 +24,22 @@ const observerThresholds = Array.from({ length: 11 }, (_, index) => index / 10);
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState("INDEX");
-  const refs = useMemo(
-    () => ({
-      hero: useRef<HTMLElement>(null),
-      about: useRef<HTMLElement>(null),
-      video: useRef<HTMLElement>(null),
-      photo: useRef<HTMLElement>(null),
-      collections: useRef<HTMLElement>(null),
-      credits: useRef<HTMLElement>(null),
-    }),
-    [],
-  );
+
+  const heroRef = useRef<HTMLElement>(null);
+  const aboutRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLElement>(null);
+  const collectionsRef = useRef<HTMLElement>(null);
+  const creditsRef = useRef<HTMLElement>(null);
+
+  const refs: Record<string, React.RefObject<HTMLElement>> = {
+    hero: heroRef,
+    about: aboutRef,
+    video: videoRef,
+    photo: photoRef,
+    collections: collectionsRef,
+    credits: creditsRef,
+  };
 
   useEffect(() => {
     const visibleSections = new Map<string, number>();
@@ -51,8 +56,7 @@ const Index = () => {
           }
         });
 
-        const mostVisibleSection = [...visibleSections.entries()]
-          .sort((a, b) => b[1] - a[1])[0]?.[0];
+        const mostVisibleSection = [...visibleSections.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
 
         if (mostVisibleSection && reverseSectionMap[mostVisibleSection]) {
           setActiveSection(reverseSectionMap[mostVisibleSection]);
@@ -69,7 +73,7 @@ const Index = () => {
     });
 
     return () => observer.disconnect();
-  }, [refs]);
+  }, []);
 
   const handleNavigate = (section: string) => {
     setActiveSection(section);
@@ -80,12 +84,12 @@ const Index = () => {
   return (
     <div className="noise-overlay bg-background min-h-screen">
       <Navigation activeSection={activeSection} onNavigate={handleNavigate} />
-      <section id="hero" ref={refs.hero}><HeroSection /></section>
-      <section id="about" ref={refs.about}><AboutSection /></section>
-      <section id="video" ref={refs.video}><VideoSection /></section>
-      <section id="photo" ref={refs.photo}><PhotoSection /></section>
-      <section id="collections" ref={refs.collections}><CollectionsSection /></section>
-      <section id="credits" ref={refs.credits}><CreditsSection /></section>
+      <section id="hero" ref={heroRef}><HeroSection /></section>
+      <section id="about" ref={aboutRef}><AboutSection /></section>
+      <section id="video" ref={videoRef}><VideoSection /></section>
+      <section id="photo" ref={photoRef}><PhotoSection /></section>
+      <section id="collections" ref={collectionsRef}><CollectionsSection /></section>
+      <section id="credits" ref={creditsRef}><CreditsSection /></section>
 
       {/* Footer */}
       <div className="mt-32 border-t border-border pt-8 mx-6 md:mx-16 max-w-6xl lg:mx-auto flex flex-col md:flex-row justify-between gap-4 pb-12">
@@ -98,3 +102,4 @@ const Index = () => {
 };
 
 export default Index;
+
