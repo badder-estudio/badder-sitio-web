@@ -4,7 +4,6 @@ const names = [
   "Uriel Galeano", "Lucas Nicolás Bengochea", "Juan Francisco Arias", "Javier Almiron",
   "Tomas Sessa", "Nahuel Matías Bengochea", "Francisco Anguis", "Juani Pollini",
   "Facundo Luis Coppa", "Agustin Galeazzi", "Joaquin Gorostieta", "Juanma Daguerre",
-  "Ignacio Lemos", "Martina Quiroz", "Luis Zerillo",
 ];
 
 export default function CreditsSection() {
