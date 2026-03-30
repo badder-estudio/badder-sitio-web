@@ -24,28 +24,25 @@ export default function AboutSection() {
           transition={{ duration: 0.6 }}>
           
           <h2 className="font-serif text-6xl md:text-8xl mb-8 text-foreground leading-none">
-            WHO<br />WE<br />ARE
+            Quienes<br />Somos
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md mb-6">
-            Badder is a creative collective born in the underground streets of La Plata, Buenos Aires.
-            We operate at the intersection of streetwear, visual art, and rave culture — crafting experiences
-            that blur the line between fashion and raw expression.
+            Badder es un colectivo artístico gestado en las calles del under de La Plata, Buenos Aires. Nos movemos en el punto de encuentro entre el streetwear, el diseño visual y la cultura de club — forjando experiencias que difuminan los límites entre la indumentaria y la expresión más cruda.
           </p>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-            Every piece, every event, every frame is a statement. We don't follow trends — we set the frequency.
-            From midnight warehouse shows to limited-run capsule drops, Badder is the signal in the noise.
+            Cada prenda, cada fecha, cada registro es un statement. No seguimos la corriente — seteamos la frecuencia. Desde eventos clandestinos a la medianoche hasta lanzamientos ultra limitados, Badder es la señal dentro del ruido.
           </p>
           <div className="mt-10 flex gap-8">
             <div>
-              <div className="font-mono-tight text-muted-foreground mb-1">FOUNDED</div>
+              <div className="font-mono-tight text-muted-foreground mb-1">AÑO</div>
               <div className="font-serif text-2xl text-foreground">2024</div>
             </div>
             <div>
-              <div className="font-mono-tight text-muted-foreground mb-1">BASE</div>
+              <div className="font-mono-tight text-muted-foreground mb-1">PAIS</div>
               <div className="font-serif text-2xl text-foreground">ARG</div>
             </div>
             <div>
-              <div className="font-mono-tight text-muted-foreground mb-1">CITY</div>
+              <div className="font-mono-tight text-muted-foreground mb-1">CIUDAD</div>
               <div className="font-serif text-2xl text-foreground">La Plata</div>
             </div>
           </div>
@@ -63,13 +60,18 @@ export default function AboutSection() {
             
             {/* Stacked emerging images — in front, fanning out from bottom */}
             <div className="absolute z-20 -bottom-12 left-1/2 -translate-x-[150%] w-[130px] h-[170px] bg-muted border border-foreground/10 rotate-[-5deg] shadow-lg overflow-hidden">
-              <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
+              {/* Foto 1 (Ej: la primera del drop de Nahu). Le volamos el opacity-60 */}
+              <img src="/cuchate.esta/foto (10).jpg" alt="Badder archive 1" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
+            
             <div className="absolute z-30 -bottom-14 left-1/2 -translate-x-1/2 w-[140px] h-[180px] bg-muted border border-foreground/10 rotate-[0deg] shadow-xl overflow-hidden">
-              <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
+              {/* Foto 2 (Ej: una de la sesión de Rosset) */}
+              <img src="/cuchate.esta/foto (4).jpg" alt="Badder archive 2" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
+            
             <div className="absolute z-20 -bottom-12 left-1/2 translate-x-[50%] w-[125px] h-[165px] bg-muted border border-foreground/10 rotate-[5deg] shadow-lg overflow-hidden">
-              <img src="/placeholder.svg" alt="Placeholder" className="w-full h-full object-cover opacity-60" />
+              {/* Foto 3 (Ej: una de la incursión en Capital) */}
+              <img src="/capital/foto (21).jpg" alt="Badder archive 3" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
           </div>
         </motion.div>

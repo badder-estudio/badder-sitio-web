@@ -1,93 +1,235 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import hambre from "@/assets/hambre.png";
-import creature from "@/assets/badder_creature.jpg";
-import recurso from "@/assets/recurso_2.png";
-import badderLogo from "@/assets/badder_logo_1.png";
+// Estas son las "tapas" de tus álbumes
+import tom from "@/assets/tom.jpg";
+import emergent from "@/assets/emergent.jpg";
+import nahu from "@/assets/nahu.jpg";
+import goro from "@/assets/goro.jpg";
+import verano2025 from "@/assets/verano2025.jpg";
+import rosset from "@/assets/rosset.jpg";
+import cuchate_esta from "@/assets/cuchate.esta.jpg";
+import sesion from "@/assets/sesion.jpg";
+import capital from "@/assets/capital.jpg";
+import lpsport1 from "@/assets/lpsport1.jpg";
+import lpsport2 from "@/assets/lpsport2.jpg";
+import flash from "@/assets/flash.jpg";
 
-const photos = [
-  { id: 1, src: hambre, title: "HAMBRE", size: "tall", meta: "35mm / F2.8 / ISO 800" },
-  { id: 2, src: creature, title: "CREATURE N°2", size: "wide", meta: "DIGITAL / 2024" },
-  { id: 3, src: recurso, title: "RECURSO", size: "normal", meta: "VECTOR / SERIES 01" },
-  { id: 4, src: badderLogo, title: "ORIGIN", size: "normal", meta: "IDENTITY / 2024" },
+// Acá definimos los EVENTOS (Álbumes)
+const events = [
+  { 
+    id: "tom", 
+    coverSrc: tom, 
+    coverTitle: "TOM", 
+    title: "Badder Showcase - Tom", // Título que va adentro
+    meta: "Juan Francisco Arias (WACHO.PH) / 2024", 
+    folder: "tom", // El nombre exacto de la carpeta en /public
+    imageCount: 41 // La cantidad exacta de fotos que pusiste en esa carpeta
+  },
+  { 
+    id: "emergent", 
+    coverSrc: emergent, 
+    coverTitle: "EMERGENT", 
+    title: "Badder Showcase - Emergent",
+    meta: "- / 2024", 
+    folder: "emergent", 
+    imageCount: 19
+  },
+  { 
+    id: "nahu", 
+    coverSrc: nahu, 
+    coverTitle: "2ndo drop (bootleg)", 
+    title: "Segundo Drop: Bootleg",
+    meta: "Nahuel y Lucas Bengochea / Diciembre 2024", 
+    folder: "nahu", 
+    imageCount: 11 
+  },
+  { 
+    id: "goro", 
+    coverSrc: goro, 
+    coverTitle: "2ndo drop (sesion)", 
+    title: "Segundo drop (sesion)",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "goro", 
+    imageCount: 26 
+  },
+  { 
+    id: "verano2025", 
+    coverSrc: verano2025, 
+    coverTitle: "secuencias - verano 25", 
+    title: "Secuencias: Verano 2025",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "verano2025", 
+    imageCount: 11 
+  },
+  { 
+    id: "rosset", 
+    coverSrc: rosset, 
+    coverTitle: "rosset", 
+    title: "Badder Showcase - Rosset",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "rosset", 
+    imageCount: 21 
+  },
+  { 
+    id: "cuchate.esta", 
+    coverSrc: cuchate_esta, 
+    coverTitle: "cuchate.esta", 
+    title: "Uriel Galeano - Cuchate.esta",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "cuchate.esta", 
+    imageCount: 17 
+  },
+  { 
+    id: "sesion", 
+    coverSrc: sesion, 
+    coverTitle: "3er drop (sesion)", 
+    title: "Tercer drop (sesion)",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "sesion", 
+    imageCount: 37 
+  },
+  { 
+    id: "capital", 
+    coverSrc: capital,
+    coverTitle: "secuencias - capital",
+    title: "011 - Capital Federal",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025",
+    folder: "capital",
+    imageCount: 33
+  },    
+  { 
+    id: "lpsport1", 
+    coverSrc: lpsport1, 
+    coverTitle: "La Plata Sport 1", 
+    title: "Evento - La Plata Sport 1",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "sport1", 
+    imageCount: 19 
+  },
+  { 
+    id: "lpsport2", 
+    coverSrc: lpsport2, 
+    coverTitle: "La Plata Sport 2", 
+    title: "Evento - La Plata Sport 2",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "sport2", 
+    imageCount: 18 
+  },
+  { 
+    id: "flash", 
+    coverSrc: flash, 
+    coverTitle: "flash", 
+    title: "Ediciones Flash",
+    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    folder: "flash", 
+    imageCount: 19 
+  }         
 ];
 
 export default function PhotoSection() {
-  const [lightbox, setLightbox] = useState<typeof photos[0] | null>(null);
+  // En vez de guardar una sola foto, guardamos el EVENTO entero que el usuario eligió
+  const [activeEvent, setActiveEvent] = useState(null);
+
+  // Función para generar la lista de fotos de la carpeta elegida
+  const getImages = (folder, count) => {
+  // Le agregamos la palabra "foto " y los paréntesis alrededor del número
+  return Array.from({ length: count }, (_, i) => `/${folder}/foto (${i + 1}).jpg`);
+};
 
   return (
     <section className="min-h-screen py-32 px-6 md:px-16">
       <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="font-serif text-5xl md:text-7xl text-foreground mb-16"
-        >
-          Photo Archive
-        </motion.h2>
-
-        {/* Masonry grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-2">
-          {photos.map((photo, i) => (
-            <motion.div
-              key={photo.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative mb-2 break-inside-avoid group cursor-pointer crt-scanlines"
-              onClick={() => setLightbox(photo)}
+        
+        {/* Usamos AnimatePresence para hacer una transición suave entre la grilla y el álbum */}
+        <AnimatePresence mode="wait">
+          
+          {/* VISTA 1: SI NO HAY NINGÚN EVENTO SELECCIONADO, MOSTRAMOS LA GRILLA */}
+          {!activeEvent ? (
+            <motion.div 
+              key="grid"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             >
-              <div className="relative overflow-hidden border border-border">
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="w-full object-cover group-hover:contrast-[1.3] group-hover:brightness-110 transition-all duration-300"
-                />
-                {/* Vertical text overlay */}
-                <div className="absolute top-4 -right-1 writing-mode-vertical">
-                  <span
-                    className="font-bold text-xs tracking-[0.3em] text-foreground/70 group-hover:text-red-aggressive transition-colors duration-300"
-                    style={{ writingMode: "vertical-rl" }}
+              <h2 className="font-serif text-5xl md:text-7xl text-foreground mb-16">
+                Archivo Fotográfico
+              </h2>
+
+              <div className="columns-1 sm:columns-2 lg:columns-3 gap-2">
+                {events.map((event, i) => (
+                  <motion.div
+                    key={event.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="relative mb-2 break-inside-avoid group cursor-pointer crt-scanlines"
+                    onClick={() => setActiveEvent(event)} // Al hacer clic, activamos el evento
                   >
-                    {photo.title}
-                  </span>
-                </div>
+                    <div className="relative overflow-hidden border border-border bg-black">
+                      <img
+                        src={event.coverSrc}
+                        alt={event.coverTitle}
+                        className="w-full object-cover group-hover:contrast-[1.3] group-hover:brightness-110 transition-all duration-300 opacity-80 group-hover:opacity-100"
+                      />
+                      <div className="absolute top-4 -right-1 writing-mode-vertical">
+                        <span
+                          className="font-bold text-xs tracking-[0.3em] text-foreground/70 group-hover:text-red-aggressive transition-colors duration-300"
+                          style={{ writingMode: "vertical-rl" }}
+                        >
+                          {event.coverTitle}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
-          ))}
-        </div>
-      </div>
+          ) : (
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center p-8 cursor-pointer"
-            onClick={() => setLightbox(null)}
-          >
-            <motion.img
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              src={lightbox.src}
-              alt={lightbox.title}
-              className="max-h-[70vh] max-w-full object-contain"
-            />
-            <div className="mt-6 text-center">
-              <div className="font-serif text-2xl text-foreground mb-2">{lightbox.title}</div>
-              <div className="font-mono-tight text-muted-foreground">{lightbox.meta}</div>
-            </div>
-            <div className="absolute top-6 right-6 font-mono-tight text-muted-foreground">ESC / CLICK TO CLOSE</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            /* VISTA 2: SI HAY UN EVENTO SELECCIONADO, MOSTRAMOS SUS FOTOS */
+            <motion.div
+              key="album"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="max-w-4xl mx-auto"
+            >
+              {/* Botón para volver atrás */}
+              <button 
+                onClick={() => setActiveEvent(null)}
+                className="mb-12 font-mono-tight text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+              >
+                ← Volver al Archivo
+              </button>
+
+              {/* Título y Metadata del Evento */}
+              <div className="mb-16 text-center md:text-left border-b border-border pb-8">
+                <h2 className="font-serif text-5xl md:text-7xl text-foreground mb-4 uppercase tracking-wider">
+                  {activeEvent.title}
+                </h2>
+                <div className="font-mono-tight text-muted-foreground text-sm uppercase tracking-[0.2em] flex flex-col gap-1">
+                  <p>{activeEvent.meta}</p>
+                </div>
+              </div>
+
+              {/* Cascada de Fotos del Evento */}
+              <div className="flex flex-col items-center gap-16">
+                {getImages(activeEvent.folder, activeEvent.imageCount).map((src, index) => (
+                  <img
+                    key={index}
+                    src={src}
+                    alt={`${activeEvent.title} - ${index + 1}`}
+                    className="w-full h-auto object-cover border border-border"
+                  />
+                ))}
+              </div>
+            </motion.div>
+
+          )}
+        </AnimatePresence>
+
+      </div>
     </section>
   );
 }

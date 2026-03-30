@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 
 const names = [
-  "Lucas Moretti", "Valentina Ruiz", "Tomás Aguirre", "Camila Herrera",
-  "Matías Fontana", "Sol Medina", "Nicolás Bravo", "Julieta Campos",
-  "Franco Ibáñez", "Delfina Rivas", "Joaquín Peralta", "Renata Vega",
-  "Ignacio Lemos", "Martina Quiroz", "Sebastián Orozco",
+  "Uriel Galeano", "Lucas Nicolás Bengochea", "Juan Francisco Arias", "Javier Almiron",
+  "Tomas Sessa", "Nahuel Matías Bengochea", "Francisco Anguis", "Juani Pollini",
+  "Facundo Luis Coppa", "Agustin Galeazzi", "Joaquin Gorostieta", "Juanma Daguerre",
+  "Ignacio Lemos", "Martina Quiroz", "Luis Zerillo",
 ];
 
 export default function CreditsSection() {
@@ -20,7 +20,7 @@ export default function CreditsSection() {
           Credits
         </h2>
         <p className="font-mono-tight text-sm md:text-base text-muted-foreground max-w-md leading-relaxed">
-          An archive of the operatives, creatives, and allies who forged the Badder experience. Past and present. This is our ledger.
+          Un archivo de los operativos, creativos y aliados que forjaron la experiencia Badder. Pasado y presente. Este es nuestro registro. <br /> Muchas Gracias.
         </p>
       </motion.div>
 

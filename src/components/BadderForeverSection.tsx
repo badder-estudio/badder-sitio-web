@@ -33,7 +33,7 @@ export default function BadderForeverSection() {
           transition={{ duration: 0.4, delay: 0.05 }}
           className="mt-8 max-w-2xl font-mono-tight text-muted-foreground"
         >
-          The final drop. The ultimate archive. We brought back the signals that resonated the most in the noise. This is our closing statement.
+          El drop final. El archivo definitivo. Una curaduría con lo mejor de nuestras colecciones y material visual inédito. Trajimos de vuelta las señales que lograron cortar el ruido. Esta es nuestra declaración de cierre.
         </motion.p>
 
         <motion.a

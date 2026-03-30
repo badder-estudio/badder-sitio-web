@@ -4,27 +4,30 @@ import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import BadderForeverSection from "@/components/BadderForeverSection";
 import VideoSection from "@/components/VideoSection";
+import FlyerSection from "@/components/FlyerSection";
 import PhotoSection from "@/components/PhotoSection";
 import CollectionsSection from "@/components/CollectionsSection";
 import CreditsSection from "@/components/CreditsSection";
 
 const sectionMap: Record<string, string> = {
   INDEX: "hero",
-  ABOUT: "about",
+  ACERCA: "about",
   VIDEO: "video",
-  PHOTO: "photo",
-  COLLECTIONS: "collections",
-  CREDITS: "credits",
+  FLYERS: "flyers",
+  FOTOS: "photo",
+  COLECCIONES: "collections",
+  CREDITOS: "credits",
 };
 
 const reverseSectionMap: Record<string, string> = {
   hero: "INDEX",
-  about: "ABOUT",
-  "badder-4ever": "ABOUT",
+  about: "ACERCA",
+  "badder-4ever": "ACERCA",
   video: "VIDEO",
-  photo: "PHOTO",
-  collections: "COLLECTIONS",
-  credits: "CREDITS",
+  flyers: "FLYERS",
+  photo: "FOTOS",
+  collections: "COLECCIONES",
+  credits: "CREDITOS",
 };
 
 const observerThresholds = Array.from({ length: 11 }, (_, index) => index / 10);
@@ -36,6 +39,7 @@ const Index = () => {
   const aboutRef = useRef<HTMLElement>(null);
   const badderForeverRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLElement>(null);
+  const flyersRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLElement>(null);
   const collectionsRef = useRef<HTMLElement>(null);
   const creditsRef = useRef<HTMLElement>(null);
@@ -46,6 +50,7 @@ const Index = () => {
     "badder-4ever": badderForeverRef,
     video: videoRef,
     photo: photoRef,
+    flyers: flyersRef,
     collections: collectionsRef,
     credits: creditsRef,
   };
@@ -92,11 +97,12 @@ const Index = () => {
 
   return (
     <div className="noise-overlay bg-background min-h-screen">
-      <Navigation activeSection={activeSection} onNavigate={handleNavigate} />
+      <Navigation activeSection={activeSection} onNavigate={handleNavigate} /> 
       <section id="hero" ref={heroRef}><HeroSection /></section>
       <section id="about" ref={aboutRef}><AboutSection /></section>
       <section id="badder-4ever" ref={badderForeverRef}><BadderForeverSection /></section>
       <section id="video" ref={videoRef}><VideoSection /></section>
+      <section id="flyers" ref={flyersRef}><FlyerSection /></section>
       <section id="photo" ref={photoRef}><PhotoSection /></section>
       <section id="collections" ref={collectionsRef}><CollectionsSection /></section>
       <section id="credits" ref={creditsRef}><CreditsSection /></section>
@@ -104,7 +110,7 @@ const Index = () => {
       {/* Footer */}
       <div className="mt-32 border-t border-border pt-8 mx-6 md:mx-16 max-w-6xl lg:mx-auto flex flex-col md:flex-row justify-between gap-4 pb-12">
         <span className="font-serif text-lg text-foreground">Badder</span>
-        <span className="font-mono-tight text-muted-foreground">© 2024 BADDER EXPERIENCE. ALL RIGHTS RESERVED.</span>
+        <span className="font-mono-tight text-muted-foreground">© 2026 BADDER EXPERIENCE. Diseñado y desarrollado por Lucas Nicolas Bengochea.</span>
         <span className="font-mono-tight text-muted-foreground">LA PLATA, ARG</span>
       </div>
     </div>

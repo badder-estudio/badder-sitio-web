@@ -1,12 +1,56 @@
 import { motion } from "framer-motion";
 
+// 1. Agregamos el "url" con el link de YouTube a cada video
 const videos = [
-  { id: 1, title: "HAMBRE VOL.1", date: "2024.03", duration: "03:42", thumb: "https://images.unsplash.com/photo-1574169208507-84376898527d?w=600&q=80" },
-  { id: 2, title: "FLOOR SESSION", date: "2024.05", duration: "05:18", thumb: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80" },
-  { id: 3, title: "NOCHE ROTA", date: "2024.07", duration: "02:55", thumb: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" },
-  { id: 4, title: "CREATURES EP.1", date: "2024.09", duration: "08:12", thumb: "https://images.unsplash.com/photo-1504704911898-68304a7d2571?w=600&q=80" },
-  { id: 5, title: "WAREHOUSE SET", date: "2024.11", duration: "12:30", thumb: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=600&q=80" },
-  { id: 6, title: "PLASTIC DREAMS", date: "2024.12", duration: "04:05", thumb: "https://images.unsplash.com/photo-1571266028253-6f1db02fbb11?w=600&q=80" },
+  { 
+    id: 1, 
+    title: "Badder Inverview: Lucas Ferro X Luis Zerillo", 
+    date: "2024.09", 
+    duration: "21:37", 
+    thumb: "https://img.youtube.com/vi/iHym3gylzV0/0.jpg", // Puedes usar la miniatura de YouTube con este formato
+    url: "https://www.youtube.com/watch?v=iHym3gylzV0&t=92s" 
+  },
+  { 
+    id: 2, 
+    title: "Badder Showcase @anguis._", 
+    date: "2025.03", 
+    duration: "1:27:04", 
+    thumb: "https://img.youtube.com/vi/3ahzMf9fGlQ/0.jpg",
+    url: "https://www.youtube.com/watch?v=3ahzMf9fGlQ&t=2103s" 
+  },
+  // Rellená los demás con tus links:
+  { 
+    id: 3, 
+    title: "Badder Showcase - Juanma Daguerre", 
+    date: "2025.03", 
+    duration: "1:47:02", 
+    thumb: "https://img.youtube.com/vi/nMTN10KK_iA/0.jpg",
+    url: "https://www.youtube.com/watch?v=nMTN10KK_iA" 
+  },
+  { 
+    id: 4, 
+    title: "Badder Showcase - Uriel Galeano", 
+    date: "2025.03", 
+    duration: "1:18:52", 
+    thumb: "https://img.youtube.com/vi/zaPx9fMtTBs/0.jpg",
+    url: "https://www.youtube.com/watch?v=zaPx9fMtTBs" 
+  },
+  { 
+    id: 5, 
+    title: "Anguis & Juani Pollini | EMERGENT X BADDER", 
+    date: "2025.03", 
+    duration: "1:34:35", 
+    thumb: "https://img.youtube.com/vi/agPtIpnsQnI/0.jpg",
+    url: "https://www.youtube.com/watch?v=agPtIpnsQnI" 
+  },
+  { 
+    id: 6, 
+    title: "Uriel Galeano | EMERGENT X BADDER", 
+    date: "2025.03", 
+    duration: "1:28:01", 
+    thumb: "https://img.youtube.com/vi/O1OO_UqMUQA/0.jpg",
+    url: "https://www.youtube.com/watch?v=O1OO_UqMUQA&t=5111s" 
+  },
 ];
 
 export default function VideoSection() {
@@ -20,7 +64,7 @@ export default function VideoSection() {
             viewport={{ once: true }}
             className="font-serif text-5xl md:text-7xl text-foreground"
           >
-            Video Archive
+            Archivo de Video
           </motion.h2>
           <span className="font-mono-tight text-muted-foreground hidden md:block">
             {String(videos.length).padStart(2, "0")} ENTRIES
@@ -29,19 +73,23 @@ export default function VideoSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
           {videos.map((v, i) => (
-            <motion.div
+            // 2. Cambiamos motion.div por motion.a para que sea un link clickeable
+            <motion.a
+              href={v.url}
+              target="_blank" // Esto hace que se abra en una pestaña nueva
+              rel="noopener noreferrer" // Esto es por seguridad al abrir pestañas nuevas
               key={v.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="group relative cursor-pointer border border-border overflow-hidden"
+              className="group relative cursor-pointer border border-border overflow-hidden block"
             >
               <div className="aspect-video overflow-hidden">
                 <img
                   src={v.thumb}
                   alt={v.title}
-                  className="w-full h-full object-cover halftone group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
@@ -63,7 +111,7 @@ export default function VideoSection() {
                 </div>
                 <div className="font-mono-tight text-muted-foreground">{v.duration}</div>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>
