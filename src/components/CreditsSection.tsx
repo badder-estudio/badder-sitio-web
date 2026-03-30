@@ -20,7 +20,7 @@ export default function CreditsSection() {
           Créditos
         </h2>
         <p className="font-mono-tight text-sm md:text-base text-muted-foreground max-w-md leading-relaxed">
-          Un archivo de los operativos, creativos y aliados que forjaron la experiencia Badder. Pasado y presente. Este es nuestro registro. <br /> Muchas Gracias.
+          Un archivo de los operativos, creativos, amigos y conocidos que forjaron la experiencia Badder. Pasado y presente. Este es nuestro registro. <br /> Muchas Gracias.
         </p>
       </motion.div>
 
