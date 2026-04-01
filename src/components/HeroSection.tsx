@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import badderLogo from "@/assets/badder_logo_blanco_sin_fondo.png";
+import badderLogo from "@/assets/badder_logo_blanco_sin_fondo.webp";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
