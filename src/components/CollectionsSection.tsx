@@ -108,7 +108,7 @@ const collections = [
       { file: "foto (23).webp", title: "Concepto logo 6", designers: "Juan Francisco Arias" },
       { file: "foto (24).webp", title: "Perro rojo beta", designers: "Juan Francisco Arias" },
       { file: "foto (25).webp", title: "Clifford verde", designers: "Juan Francisco Arias" },
-      { file: "foto (26).webp", title: "SANCOR ABANDONADO", designers: "Javier Almiron" },
+      { file: "foto (26).webp", title: "SANCOR ABANDONADO", designers: "Javier Almiron - Juan Francisco Arias" },
       { file: "foto (27).webp", title: "BLUE CLIFFORD", designers: "Juan Francisco Arias - Lucas Nicolas Bengochea" },
       { file: "foto (28).webp", title: "BLUE CLIFFORD - Logo delantero", designers: "Juan Francisco Arias - Lucas Nicolas Bengochea" },
       { file: "foto (29).webp", title: "Clifford beta", designers: "Juan Francisco Arias" },

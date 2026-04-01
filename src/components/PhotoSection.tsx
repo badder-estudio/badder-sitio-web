@@ -111,7 +111,7 @@ const events = [
     coverSrc: lpsport2, 
     coverTitle: "La Plata Sport 2", 
     title: "Evento - La Plata Sport 2",
-    meta: "Juan Francisco Arias (WACHO.PH) - Facundo Daniel Ariotti - / 2025", 
+    meta: "Juan Francisco Arias (WACHO.PH) - Facundo Daniel Ariotti - @Tripa.sbk / 2025", 
     folder: "sport2", 
     imageCount: 18 
   },

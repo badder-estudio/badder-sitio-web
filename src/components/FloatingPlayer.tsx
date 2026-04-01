@@ -98,18 +98,19 @@ export default function FloatingPlayer() {
   }, [currentIndex, isPlaying]);
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 flex items-center gap-3">
+    // Achicamos un poquito el margen en celulares (left-4) y en PC lo dejamos igual (md:left-6)
+    <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50 flex items-center gap-2 md:gap-3">
       
       <audio 
         ref={audioRef} 
         src={currentTrack.audio} 
-        onEnded={nextTrack} // Si termina el tema, salta a uno random automáticamente
+        onEnded={nextTrack} 
         preload="none" 
       />
 
       <button 
         onClick={togglePlay}
-        className="flex items-center justify-center w-12 h-12 bg-background/40 backdrop-blur-md border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-all duration-300"
+        className="flex items-center justify-center w-12 h-12 shrink-0 bg-background/40 backdrop-blur-md border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-all duration-300"
       >
         {isPlaying ? (
           <Square className="w-4 h-4 fill-current" />
@@ -118,38 +119,37 @@ export default function FloatingPlayer() {
         )}
       </button>
 
+      {/* ACÁ ESTÁ EL MEDIA QUERY MÁGICO: max-w-[65vw] en celu, md:max-w-[400px] en PC */}
       <div 
-        className={`overflow-hidden transition-all duration-500 flex items-center gap-3 ${
-          isPlaying ? "max-w-[400px] opacity-100" : "max-w-0 opacity-0"
+        className={`overflow-hidden transition-all duration-500 flex items-center gap-2 md:gap-3 ${
+          isPlaying ? "max-w-[65vw] md:max-w-[400px] opacity-100" : "max-w-0 opacity-0"
         }`}
       >
         <img
           src={currentTrack.cover}
           alt={currentTrack.title}
-          className="w-12 h-12 object-cover border border-foreground/30 bg-background/40 backdrop-blur-md"
+          className="w-12 h-12 shrink-0 object-cover border border-foreground/30 bg-background/40 backdrop-blur-md"
           onError={(e) => { e.currentTarget.style.display = 'none'; }}
         />
 
-        {/* Textos y Controles */}
-        <div className="flex flex-col justify-center gap-1 overflow-hidden min-w-0 pr-4">
+        <div className="flex flex-col justify-center gap-1 overflow-hidden min-w-0 pr-2 md:pr-4">
           <div className="font-mono-tight text-[10px] tracking-[0.2em] uppercase text-muted-foreground flex items-center gap-2 shrink-0">
             <span>NOW PLAYING</span>
             <span className="w-1.5 h-1.5 bg-foreground rounded-full animate-pulse"></span>
           </div>
           
-          <div className="flex items-center gap-3 w-full">
-            {/* Nombre del artista y tema con TRUNCATE para que ponga "..." si es muy largo */}
+          <div className="flex items-center gap-2 w-full">
             <span className="font-serif text-sm text-foreground truncate">
               {currentTrack.artist} — {currentTrack.title}
             </span>
             
-            {/* Botón chiquito con SHRINK-0 para que nunca desaparezca */}
+            {/* Le sumamos p-2 (padding) para que el área táctil sea más grande en el celu */}
             <button 
               onClick={nextTrack}
-              className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
+              className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors shrink-0"
               title="Siguiente Track Random"
             >
-              <SkipForward className="w-4 h-4" />
+              <SkipForward className="w-5 h-5 md:w-4 md:h-4" />
             </button>
           </div>
         </div>
