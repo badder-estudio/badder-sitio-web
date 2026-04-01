@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import badderLogo from "@/assets/badder_logo_original.png";
+import badderLogo from "@/assets/badder_logo_original.webp";
 
 interface NavigationProps {
   activeSection: string;

@@ -15,8 +15,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea",  
     date: "2024", 
     type: "STATIC", // Le ponemos STATIC a los flyers comunes
-    thumb: "/flyers/foto 1.jpg", 
-    link: "/flyers/foto 1.jpg" // Si es estático, que el link abra la imagen en grande
+    thumb: "/flyers/foto 1.webp", 
+    link: "/flyers/foto 1.webp" // Si es estático, que el link abra la imagen en grande
   },
   { 
     id: 3, 
@@ -33,8 +33,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea",  
     date: "2024", 
     type: "STATIC", 
-    thumb: "/flyers/foto 2.png", 
-    link: "/flyers/foto 2.png" 
+    thumb: "/flyers/foto 2.webp", 
+    link: "/flyers/foto 2.webp" 
   },
   { 
     id: 5, 
@@ -51,8 +51,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea",  
     date: "2025", 
     type: "STATIC", 
-    thumb: "/flyers/foto 3.png", 
-    link: "/flyers/foto 3.png" 
+    thumb: "/flyers/foto 3.webp", 
+    link: "/flyers/foto 3.webp" 
   },
   { 
     id: 7, 
@@ -69,8 +69,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea", 
     date: "2025", 
     type: "STATIC", 
-    thumb: "/flyers/foto 4.png", 
-    link: "/flyers/foto 4.png" 
+    thumb: "/flyers/foto 4.webp", 
+    link: "/flyers/foto 4.webp" 
   },
   { 
     id: 9, 
@@ -78,8 +78,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea",  
     date: "2025", 
     type: "STATIC", 
-    thumb: "/flyers/foto 5.png", 
-    link: "/flyers/foto 5.png" 
+    thumb: "/flyers/foto 5.webp", 
+    link: "/flyers/foto 5.webp" 
   },
   { 
     id: 10, 
@@ -87,8 +87,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea", 
     date: "2025", 
     type: "STATIC", 
-    thumb: "/flyers/foto 6.png", 
-    link: "/flyers/foto 6.png" 
+    thumb: "/flyers/foto 6.webp", 
+    link: "/flyers/foto 6.webp" 
   },
   { 
     id: 11, 
@@ -96,8 +96,8 @@ const flyers = [
     designer: "Lucas Nicolas Bengochea", 
     date: "2025", 
     type: "STATIC", 
-    thumb: "/flyers/foto 7.png", 
-    link: "/flyers/foto 7.png" 
+    thumb: "/flyers/foto 7.webp", 
+    link: "/flyers/foto 7.webp" 
   },
 ];
 

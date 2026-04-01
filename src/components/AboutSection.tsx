@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import badderLogo from "@/assets/recurso_2-2.png";
+import badderLogo from "@/assets/recurso_2-2.webp";
 
 export default function AboutSection() {
   return (
@@ -61,17 +61,17 @@ export default function AboutSection() {
             {/* Stacked emerging images — in front, fanning out from bottom */}
             <div className="absolute z-20 -bottom-12 left-1/2 -translate-x-[150%] w-[130px] h-[170px] bg-muted border border-foreground/10 rotate-[-5deg] shadow-lg overflow-hidden">
               {/* Foto 1 (Ej: la primera del drop de Nahu). Le volamos el opacity-60 */}
-              <img src="/cuchate.esta/foto (10).jpg" alt="Badder archive 1" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <img src="/cuchate.esta/foto (10).webp" alt="Badder archive 1" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
             
             <div className="absolute z-30 -bottom-14 left-1/2 -translate-x-1/2 w-[140px] h-[180px] bg-muted border border-foreground/10 rotate-[0deg] shadow-xl overflow-hidden">
               {/* Foto 2 (Ej: una de la sesión de Rosset) */}
-              <img src="/cuchate.esta/foto (4).jpg" alt="Badder archive 2" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <img src="/cuchate.esta/foto (4).webp" alt="Badder archive 2" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
             
             <div className="absolute z-20 -bottom-12 left-1/2 translate-x-[50%] w-[125px] h-[165px] bg-muted border border-foreground/10 rotate-[5deg] shadow-lg overflow-hidden">
               {/* Foto 3 (Ej: una de la incursión en Capital) */}
-              <img src="/capital/foto (21).jpg" alt="Badder archive 3" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <img src="/capital/foto (21).webp" alt="Badder archive 3" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
           </div>
         </motion.div>

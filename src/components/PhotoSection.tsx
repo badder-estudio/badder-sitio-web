@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 // Estas son las "tapas" de tus álbumes
-import tom from "@/assets/tom.jpg";
-import emergent from "@/assets/emergent.jpg";
-import nahu from "@/assets/nahu.jpg";
-import goro from "@/assets/goro.jpg";
-import verano2025 from "@/assets/verano2025.jpg";
-import rosset from "@/assets/rosset.jpg";
-import cuchate_esta from "@/assets/cuchate.esta.jpg";
-import sesion from "@/assets/sesion.jpg";
-import capital from "@/assets/capital.jpg";
-import lpsport1 from "@/assets/lpsport1.jpg";
-import lpsport2 from "@/assets/lpsport2.jpg";
-import flash from "@/assets/flash.jpg";
+import tom from "@/assets/tom.webp";
+import emergent from "@/assets/emergent.webp";
+import nahu from "@/assets/nahu.webp";
+import goro from "@/assets/goro.webp";
+import verano2025 from "@/assets/verano2025.webp";
+import rosset from "@/assets/rosset.webp";
+import cuchate_esta from "@/assets/cuchate.esta.webp";
+import sesion from "@/assets/sesion.webp";
+import capital from "@/assets/capital.webp";
+import lpsport1 from "@/assets/lpsport1.webp";
+import lpsport2 from "@/assets/lpsport2.webp";
+import flash from "@/assets/flash.webp";
 
 // Acá definimos los EVENTOS (Álbumes)
 const events = [
@@ -84,7 +84,7 @@ const events = [
     coverSrc: sesion, 
     coverTitle: "3er drop (sesion)", 
     title: "Tercer drop (sesion)",
-    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    meta: "Juan Francisco Arias (WACHO.PH) - Francisco Anguis - Briana Crippa / 2025", 
     folder: "sesion", 
     imageCount: 37 
   },
@@ -93,7 +93,7 @@ const events = [
     coverSrc: capital,
     coverTitle: "secuencias - capital",
     title: "011 - Capital Federal",
-    meta: "Juan Francisco Arias (WACHO.PH) / 2025",
+    meta: "Juan Francisco Arias (WACHO.PH) - Francisco Anguis - Uriel Galeano - Tomas Sessa / 2025",
     folder: "capital",
     imageCount: 33
   },    
@@ -102,7 +102,7 @@ const events = [
     coverSrc: lpsport1, 
     coverTitle: "La Plata Sport 1", 
     title: "Evento - La Plata Sport 1",
-    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    meta: "Juan Francisco Arias (WACHO.PH) - Francisco Anguis - Carola Cubilla / 2025", 
     folder: "sport1", 
     imageCount: 19 
   },
@@ -111,7 +111,7 @@ const events = [
     coverSrc: lpsport2, 
     coverTitle: "La Plata Sport 2", 
     title: "Evento - La Plata Sport 2",
-    meta: "Juan Francisco Arias (WACHO.PH) / 2025", 
+    meta: "Juan Francisco Arias (WACHO.PH) - Facundo Daniel Ariotti - / 2025", 
     folder: "sport2", 
     imageCount: 18 
   },
@@ -133,7 +133,7 @@ export default function PhotoSection() {
   // Función para generar la lista de fotos de la carpeta elegida
   const getImages = (folder, count) => {
   // Le agregamos la palabra "foto " y los paréntesis alrededor del número
-  return Array.from({ length: count }, (_, i) => `/${folder}/foto (${i + 1}).jpg`);
+  return Array.from({ length: count }, (_, i) => `/${folder}/foto (${i + 1}).webp`);
 };
 
   return (
