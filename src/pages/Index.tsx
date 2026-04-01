@@ -8,25 +8,31 @@ import FlyerSection from "@/components/FlyerSection";
 import PhotoSection from "@/components/PhotoSection";
 import CollectionsSection from "@/components/CollectionsSection";
 import CreditsSection from "@/components/CreditsSection";
+import FloatingPlayer from "@/components/FloatingPlayer";
+import PresskitsSection from "@/components/PresskitsSection";
+import { press } from "framer-motion";
 
 const sectionMap: Record<string, string> = {
   INDEX: "hero",
   ACERCA: "about",
+  BADDER4EVER: "badder-4ever",
   VIDEO: "video",
   FLYERS: "flyers",
   FOTOS: "photo",
   COLECCIONES: "collections",
+  PRESSKITS: "presskits",
   CREDITOS: "credits",
 };
 
 const reverseSectionMap: Record<string, string> = {
   hero: "INDEX",
   about: "ACERCA",
-  "badder-4ever": "ACERCA",
+  "badder-4ever": "BADDER4EVER",
   video: "VIDEO",
   flyers: "FLYERS",
   photo: "FOTOS",
   collections: "COLECCIONES",
+  presskits: "PRESSKITS",
   credits: "CREDITOS",
 };
 
@@ -42,6 +48,7 @@ const Index = () => {
   const flyersRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLElement>(null);
   const collectionsRef = useRef<HTMLElement>(null);
+  const presskitsRef = useRef<HTMLElement>(null);
   const creditsRef = useRef<HTMLElement>(null);
 
   const refs: Record<string, React.RefObject<HTMLElement>> = {
@@ -52,6 +59,7 @@ const Index = () => {
     photo: photoRef,
     flyers: flyersRef,
     collections: collectionsRef,
+    presskits: presskitsRef,
     credits: creditsRef,
   };
 
@@ -105,7 +113,9 @@ const Index = () => {
       <section id="flyers" ref={flyersRef}><FlyerSection /></section>
       <section id="photo" ref={photoRef}><PhotoSection /></section>
       <section id="collections" ref={collectionsRef}><CollectionsSection /></section>
+      <section id="presskits" ref={presskitsRef}><PresskitsSection /></section>
       <section id="credits" ref={creditsRef}><CreditsSection /></section>
+      <FloatingPlayer />
 
       {/* Footer */}
       <div className="mt-32 border-t border-border pt-8 mx-6 md:mx-16 max-w-6xl lg:mx-auto flex flex-col md:flex-row justify-between gap-4 pb-12">

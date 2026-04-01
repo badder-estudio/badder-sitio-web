@@ -21,6 +21,7 @@ const carpetas = [
   './public/verano2025', 
   './public/verano2026',
   './src/assets',
+  './public/audio',
 ];
 
 console.log("Arrancando la conversión a WebP... 🚀");
