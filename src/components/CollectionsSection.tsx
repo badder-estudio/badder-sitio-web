@@ -262,7 +262,7 @@ export default function CollectionsSection() {
                 onClick={() => setActiveCollection(null)}
                 className="mb-12 font-mono-tight text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
               >
-                ← Volver a Collections
+                ← Volver a Archivo
               </button>
 
               <div className="mb-24 text-center md:text-left border-b border-border pb-8">

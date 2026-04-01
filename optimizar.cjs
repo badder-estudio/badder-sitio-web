@@ -37,6 +37,7 @@ carpetas.forEach(carpeta => {
 
         // Magia: convierte a webp, baja el peso (calidad 80%) y guarda
         sharp(rutaOriginal)
+          .rotate()
           .webp({ quality: 80 })
           .toFile(rutaNueva)
           .then(() => console.log(`✅ Listo: ${rutaNueva}`))
