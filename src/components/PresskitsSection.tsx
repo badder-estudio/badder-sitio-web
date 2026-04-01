@@ -79,7 +79,7 @@ export default function PresskitsSection() {
               {/* Nombre de los diseñadores (Corregido a p.designers y movido abajo) */}
               <div className="mt-6 text-center w-full border-t border-foreground/20 pt-4">
                 <p className="font-mono-tight text-muted-foreground text-xs tracking-[0.2em] uppercase">
-                  Design: {p.designers}
+                    {p.designers}
                 </p>
               </div>
 
