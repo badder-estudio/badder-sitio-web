@@ -151,6 +151,7 @@ export default function PhotoSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
+              <div className="font-mono-tight text-muted-foreground mb-2">Fotos</div>
               <h2 className="font-serif text-5xl md:text-7xl text-foreground mb-16">
                 Archivo Fotográfico
               </h2>

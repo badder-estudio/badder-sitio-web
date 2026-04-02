@@ -7,7 +7,7 @@ interface NavigationProps {
   onNavigate: (section: string) => void;
 }
 
-const navItems = ["INDEX", "ACERCA", "BADDER4EVER", "VIDEO", "FLYERS", "FOTOS", "COLECCIONES", "PRESSKITS", "CREDITOS"];
+const navItems = ["INDEX", "ACERCA", "BADDER4EVER", "VIDEO", "VISUALS", "FOTOS", "COLECCIONES", "PRESSKITS", "CREDITOS"];
 
 export default function Navigation({ activeSection, onNavigate }: NavigationProps) {
   const [open, setOpen] = useState(false);

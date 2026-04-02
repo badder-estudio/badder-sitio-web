@@ -183,6 +183,7 @@ export default function CollectionsSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
+              <div className="font-mono-tight text-muted-foreground mb-2">DESIGN & CONCEPT ART</div>
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}

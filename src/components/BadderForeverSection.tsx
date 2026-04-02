@@ -26,6 +26,7 @@ export default function BadderForeverSection() {
           BADDER 4EVER
         </motion.h2>
 
+        {/* EL TEXTO NUEVO ACÁ */}
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +34,7 @@ export default function BadderForeverSection() {
           transition={{ duration: 0.4, delay: 0.05 }}
           className="mt-8 max-w-2xl font-mono-tight text-muted-foreground"
         >
-          El drop final. El archivo definitivo. Una curaduría con lo mejor de nuestras colecciones y material visual inédito. Trajimos de vuelta las señales que lograron cortar el ruido. Esta es nuestra declaración de cierre.
+          El drop final de una era. Una curaduría con lo mejor de nuestras colecciones y material inédito. Cerramos nuestra etapa inicial para expandirnos definitivamente como colectivo multimedia. El archivo físico definitivo antes de mutar el sistema.
         </motion.p>
 
         <motion.a
@@ -41,7 +42,7 @@ export default function BadderForeverSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.35, delay: 0.1 }}
-          href="#"
+          href="https://badder.mitiendanube.com/" // <--- ACÁ PEGAS TU LINK DE TIENDA NUBE
           target="_blank"
           rel="noreferrer"
           className="mt-12 inline-flex rounded-none border border-foreground bg-foreground px-12 py-6 font-mono text-sm font-bold uppercase tracking-[0.35em] text-background transition-all duration-75 hover:-translate-x-1 hover:-translate-y-1 hover:border-cobalt hover:bg-cobalt hover:text-accent-foreground hover:shadow-[6px_6px_0px_hsl(var(--foreground))]"

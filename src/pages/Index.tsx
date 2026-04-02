@@ -17,7 +17,7 @@ const sectionMap: Record<string, string> = {
   ACERCA: "about",
   BADDER4EVER: "badder-4ever",
   VIDEO: "video",
-  FLYERS: "flyers",
+  VISUALS: "visuals",
   FOTOS: "photo",
   COLECCIONES: "collections",
   PRESSKITS: "presskits",
@@ -29,7 +29,7 @@ const reverseSectionMap: Record<string, string> = {
   about: "ACERCA",
   "badder-4ever": "BADDER4EVER",
   video: "VIDEO",
-  flyers: "FLYERS",
+  visuals: "VISUALS",
   photo: "FOTOS",
   collections: "COLECCIONES",
   presskits: "PRESSKITS",
@@ -57,7 +57,7 @@ const Index = () => {
     "badder-4ever": badderForeverRef,
     video: videoRef,
     photo: photoRef,
-    flyers: flyersRef,
+    visuals: flyersRef,
     collections: collectionsRef,
     presskits: presskitsRef,
     credits: creditsRef,
@@ -110,7 +110,7 @@ const Index = () => {
       <section id="about" ref={aboutRef}><AboutSection /></section>
       <section id="badder-4ever" ref={badderForeverRef}><BadderForeverSection /></section>
       <section id="video" ref={videoRef}><VideoSection /></section>
-      <section id="flyers" ref={flyersRef}><FlyerSection /></section>
+      <section id="visuals" ref={flyersRef}><FlyerSection /></section>
       <section id="photo" ref={photoRef}><PhotoSection /></section>
       <section id="collections" ref={collectionsRef}><CollectionsSection /></section>
       <section id="presskits" ref={presskitsRef}><PresskitsSection /></section>

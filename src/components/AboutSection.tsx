@@ -27,10 +27,10 @@ export default function AboutSection() {
             Quienes<br />Somos
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md mb-6">
-            Badder es un colectivo artístico gestado en las calles del under de La Plata, Buenos Aires. Nos movemos en el punto de encuentro entre el streetwear, el diseño visual y la cultura de club — forjando experiencias que difuminan los límites entre la indumentaria y la expresión más cruda.
+            Badder funciona como un laboratorio multimedia y colectivo artístico. Formado por diseñadores, realizadores audiovisuales y productores de sonido, nuestro enfoque está en la intersección entre la tecnología, el diseño integral y la expresión urbana.
           </p>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-            Cada prenda, cada fecha, cada registro es un statement. No seguimos la corriente — seteamos la frecuencia. Desde eventos clandestinos a la medianoche hasta lanzamientos ultra limitados, Badder es la señal dentro del ruido.
+            Desarrollamos identidades visuales, contenido audiovisual crudo y diseño sonoro, donde cada proyecto es una extensión de nuestra visión. Nuestra línea de ropa es el statement físico de nuestro trabajo digital: una extensión directa hacia la pista y la cultura de club.
           </p>
           <div className="mt-10 flex gap-8">
             <div>

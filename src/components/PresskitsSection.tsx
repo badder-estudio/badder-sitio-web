@@ -24,6 +24,7 @@ export default function PresskitsSection() {
       <div className="max-w-6xl mx-auto">
         
         {/* Título de la sección */}
+        <div className="font-mono-tight text-muted-foreground mb-2">ARTISTAS DE BADDER</div>
         <div className="mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}

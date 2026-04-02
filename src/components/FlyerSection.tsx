@@ -99,6 +99,15 @@ const flyers = [
     thumb: "/flyers/foto 7.webp", 
     link: "/flyers/foto 7.webp" 
   },
+  { 
+    id: 12, 
+    title: "URIEL GALEANO - YOU LOOK AT ME (ORIGINAL MIX) VISUAL CONCEPT",
+    designer: "Lucas Nicolas Bengochea", 
+    date: "2024", 
+    type: "MOTION", 
+    thumb: "https://img.youtube.com/vi/DpxjA5v0SuM/maxresdefault.jpg", 
+    link: "https://www.youtube.com/watch?v=DpxjA5v0SuM" 
+  },
 ];
 
 export default function FlyerSection() {
