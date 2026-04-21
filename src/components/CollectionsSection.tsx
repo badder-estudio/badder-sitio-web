@@ -38,6 +38,8 @@ const collections = [
       { file: "foto (20).webp", title: "CONCEPTO 2", designers: "Agustin Galeazzi" },
       { file: "foto (21).webp", title: "Logo beta", designers: "Lucas Nicolas Bengochea" },  
       { file: "foto (22).webp", title: "WAVES", designers: "Lucas Nicolas Bengochea" },
+      { file: "foto (23).webp", title: "Badderhood", designers: "Juan Francisco Arias" },
+      { file: "foto (24).webp", title: "Badderhood 2", designers: "Juan Francisco Arias" },
     ]
   },
   { 
