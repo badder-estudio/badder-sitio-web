@@ -31,6 +31,18 @@ export default {
       fontFamily: {
         serif: ['Playfair Display', 'Georgia', 'serif'],
         sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        dash: ['DASH Early', 'sans-serif'],
+        righteous: ['Righteous', 'sans-serif'],
+        ethnocentric: ['Ethnocentric', 'sans-serif'],
+        "milk-and-honey": ['"Milk and Honey"', 'sans-serif'],
+        akira: ['"Akira Expanded"', 'sans-serif'],
+        eurostile: ['"Eurostile Extended"', 'sans-serif'],
+        "pure-energy": ['"Pure Energy"', 'sans-serif'],
+        tenada: ['Tenada', 'sans-serif'],
+        microgramma: ['"Microgramma"', 'sans-serif'],
+        seagram: ['Seagram', 'serif'],
+        cyberpunks: ['Cyberpunks', 'sans-serif'],
+        "hit-me-punk": ['"Hit Me Punk"', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

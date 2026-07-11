@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-// Acá configurás tus links e imágenes
+// Datos de los presskits originales
 const presskits = [
   {
     id: 1,
@@ -20,17 +20,16 @@ const presskits = [
 
 export default function PresskitsSection() {
   return (
-    <section className="py-32 px-6 md:px-16">
+    <section className="py-32 px-6 md:px-16 wavy-grid relative overflow-hidden">
       <div className="max-w-6xl mx-auto">
         
-        {/* Título de la sección */}
-        <div className="font-mono-tight text-muted-foreground mb-2">ARTISTAS DE BADDER</div>
+        <div className="font-mono-tight text-muted-foreground mb-2">BOOKINGS / INFO</div>
         <div className="mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-serif text-5xl md:text-7xl text-foreground"
+            className="font-serif text-5xl md:text-7xl text-foreground uppercase tracking-wide"
           >
             Presskits
           </motion.h2>
@@ -77,10 +76,10 @@ export default function PresskitsSection() {
                 </div>
               </div>
 
-              {/* Nombre de los diseñadores (Corregido a p.designers y movido abajo) */}
+              {/* Nombre de los diseñadores */}
               <div className="mt-6 text-center w-full border-t border-foreground/20 pt-4">
                 <p className="font-mono-tight text-muted-foreground text-xs tracking-[0.2em] uppercase">
-                    {p.designers}
+                  {p.designers}
                 </p>
               </div>
 

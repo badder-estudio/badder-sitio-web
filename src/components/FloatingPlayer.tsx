@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { Play, Square, SkipForward } from "lucide-react";
+import { Play, Square, SkipForward, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useCartStore } from "@/store/cartStore";
 
 // 🎧 1. TU PLAYLIST:
 const playlist = [
@@ -62,6 +64,7 @@ export default function FloatingPlayer() {
   ); 
   
   const audioRef = useRef<HTMLAudioElement>(null);
+  const cartItemCount = useCartStore((state) => state.items.length);
   const currentTrack = playlist[currentIndex];
 
   const togglePlay = () => {
@@ -98,7 +101,7 @@ export default function FloatingPlayer() {
   }, [currentIndex, isPlaying]);
 
   return (
-    // Achicamos un poquito el margen en celulares (left-4) y en PC lo dejamos igual (md:left-6)
+    <>
     <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50 flex items-center gap-2 md:gap-3">
       
       <audio 
@@ -155,5 +158,19 @@ export default function FloatingPlayer() {
         </div>
       </div>
     </div>
+
+    {/* BOTÓN DEL CARRITO FLOTANTE (Esquina inferior derecha) */}
+    <Link 
+      to="/cart"
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center justify-center w-12 h-12 shrink-0 bg-background/40 backdrop-blur-md border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 group"
+    >
+      <ShoppingBag className="w-5 h-5 fill-transparent group-hover:fill-current transition-colors" strokeWidth={1.5} />
+      {cartItemCount > 0 && (
+        <span className="absolute -top-1 -right-1 bg-foreground text-background text-[9px] font-mono-tight w-4 h-4 flex items-center justify-center rounded-none border border-background">
+          {cartItemCount}
+        </span>
+      )}
+    </Link>
+    </>
   );
 }

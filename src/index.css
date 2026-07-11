@@ -1,5 +1,102 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
 
+@font-face {
+  font-family: 'DASH Early';
+  src: url('/DASH-Early.otf') format('opentype'),
+       url('/DASH-Early.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Righteous';
+  src: url('/Righteous-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('/Ethnocentric-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Milk and Honey';
+  src: url('/Milk And Honey.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Akira Expanded';
+  src: url('/Akira Expanded Demo.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Eurostile Extended';
+  src: url('/EurostileExtendedBlack.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pure Energy';
+  src: url('/Pure Energy - Demo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tenada';
+  src: url('/Tenada.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Microgramma';
+  src: url('/Microgramma D Extended Bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Seagram';
+  src: url('/Seagram tfb.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cyberpunks';
+  src: url('/Cyberpunks.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hit Me Punk';
+  src: url('/Hit me, punk! 01.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -49,8 +146,8 @@
 }
 
 /* Noise overlay */
-@layer utilities {
-  .noise-overlay::before {
+@layer base {
+  body::before {
     content: '';
     position: fixed;
     top: -50%;
@@ -59,12 +156,14 @@
     bottom: -50%;
     width: 200%;
     height: 200%;
-    background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E") repeat;
+    background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E") repeat;
     pointer-events: none;
     z-index: 9999;
     animation: grain 0.5s steps(6) infinite;
   }
+}
 
+@layer utilities {
   @keyframes grain {
     0%, 100% { transform: translate(0, 0) }
     10% { transform: translate(-5%, -10%) }
@@ -175,4 +274,108 @@
 }
 ::-webkit-scrollbar-thumb {
   background: hsl(0 0% 20%);
+}
+
+/* Glitch typography & disruption classes */
+.font-dash {
+  font-family: 'DASH Early', sans-serif;
+}
+
+.font-righteous {
+  font-family: 'Righteous', sans-serif;
+}
+
+.font-ethnocentric {
+  font-family: 'Ethnocentric', sans-serif;
+}
+
+.font-milk-and-honey {
+  font-family: 'Milk and Honey', sans-serif;
+}
+
+.font-akira {
+  font-family: 'Akira Expanded', sans-serif;
+}
+
+.font-eurostile {
+  font-family: 'Eurostile Extended', sans-serif;
+}
+
+.font-pure-energy {
+  font-family: 'Pure Energy', sans-serif;
+}
+
+.font-tenada {
+  font-family: 'Tenada', sans-serif;
+}
+
+.font-microgramma {
+  font-family: 'Microgramma', sans-serif;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  clip-path: inset(0 0 0 0);
+  pointer-events: none;
+}
+
+.glitch-text::before {
+  left: -2px;
+  text-shadow: 2px 0 #00ffff;
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: 2px;
+  text-shadow: -2px 0 #ff007c;
+  animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 70% 0); }
+  10% { clip-path: inset(80% 0 10% 0); }
+  20% { clip-path: inset(40% 0 50% 0); }
+  30% { clip-path: inset(90% 0 5% 0); }
+  40% { clip-path: inset(10% 0 85% 0); }
+  50% { clip-path: inset(60% 0 35% 0); }
+  60% { clip-path: inset(30% 0 65% 0); }
+  70% { clip-path: inset(85% 0 10% 0); }
+  80% { clip-path: inset(5% 0 90% 0); }
+  90% { clip-path: inset(75% 0 20% 0); }
+  100% { clip-path: inset(15% 0 80% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 85% 0); }
+  10% { clip-path: inset(60% 0 35% 0); }
+  20% { clip-path: inset(30% 0 65% 0); }
+  30% { clip-path: inset(85% 0 10% 0); }
+  40% { clip-path: inset(5% 0 90% 0); }
+  50% { clip-path: inset(75% 0 20% 0); }
+  60% { clip-path: inset(15% 0 80% 0); }
+  70% { clip-path: inset(50% 0 45% 0); }
+  80% { clip-path: inset(95% 0 2% 0); }
+  90% { clip-path: inset(25% 0 70% 0); }
+  100% { clip-path: inset(80% 0 15% 0); }
+}
+
+@keyframes glitch-bg {
+  0%, 100% { opacity: 0; }
+  92% { opacity: 0; }
+  93% { opacity: 0.12; }
+  94% { opacity: 0; }
+  96% { opacity: 0.18; }
+  97% { opacity: 0; }
 }

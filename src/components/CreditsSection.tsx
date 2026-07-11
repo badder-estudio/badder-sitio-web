@@ -2,13 +2,13 @@ import { motion } from "framer-motion";
 
 const names = [
   "Uriel Galeano", "Lucas Nicolás Bengochea", "Juan Francisco Arias", "Javier Almiron",
-  "Tomas Sessa", "Nahuel Matías Bengochea", "Francisco Anguis", "Juani Pollini",
-  "Facundo Luis Coppa", "Agustin Galeazzi", "Joaquin Gorostieta", "Juanma Daguerre",
+  "Tomas Sessa", "Nahuel Matías Bengochea", "Francisco Anguis",
+  "Facundo Luis Coppa", "Agustin Galeazzi"
 ];
 
 export default function CreditsSection() {
   return (
-    <section className="py-32 px-6 md:px-12 lg:px-20">
+    <section className="py-32 px-6 md:px-16 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}

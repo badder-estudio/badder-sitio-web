@@ -6,15 +6,15 @@ import drop3 from "@/assets/drop3.webp";
 import verano2026 from "@/assets/verano2026.webp";
 
 const collections = [
-  { 
-    id: 1, 
-    name: "DROP 1", 
-    season: "SS24", 
-    pieces: 19, 
+  {
+    id: 1,
+    name: "DROP 1",
+    season: "SS24",
+    pieces: 19,
     img: drop1,
     logo: "/drop1/foto (11).webp",
-    description: "El punto de partida. Nuestro drop fundacional, enfocado 100% en forjar la identidad visual y la estética cruda del colectivo. La primera transmisión.", 
-    folder: "drop1", 
+    description: "El punto de partida. Nuestro drop fundacional, enfocado 100% en forjar la identidad visual y la estética cruda del colectivo. La primera transmisión.",
+    folder: "drop1",
     lookbook: [
       { file: "foto (1).webp", title: "BUNKER VINYLS (nombre prototipo)", designers: "Agustin Galeazzi - Uriel Galeano" },
       { file: "foto (2).webp", title: "Imagotipo original", designers: "Lucas Nicolas Bengochea" },
@@ -36,21 +36,21 @@ const collections = [
       { file: "foto (18).webp", title: "SOVIETICO", designers: "Agustin Galeazzi" },
       { file: "foto (19).webp", title: "Banner canal de YouTube", designers: "Lucas Nicolas Bengochea" },
       { file: "foto (20).webp", title: "CONCEPTO 2", designers: "Agustin Galeazzi" },
-      { file: "foto (21).webp", title: "Logo beta", designers: "Lucas Nicolas Bengochea" },  
+      { file: "foto (21).webp", title: "Logo beta", designers: "Lucas Nicolas Bengochea" },
       { file: "foto (22).webp", title: "WAVES", designers: "Lucas Nicolas Bengochea" },
       { file: "foto (23).webp", title: "Badderhood", designers: "Juan Francisco Arias" },
       { file: "foto (24).webp", title: "Badderhood 2", designers: "Juan Francisco Arias" },
     ]
   },
-  { 
-    id: 2, 
-    name: "DROP 2", 
-    season: "FW24", 
-    pieces: 20, 
+  {
+    id: 2,
+    name: "DROP 2",
+    season: "FW24",
+    pieces: 20,
     img: drop2,
     logo: "/drop2/foto (10).webp",
-    description: "Expandiendo nuestra estética clásica del under a nuevos horizontes visuales. Arraigada en la expresión cruda, esta cápsula introduce capas complejas y dimensiones variadas a nuestra identidad establecida. Ruido puro.", 
-    folder: "drop2", 
+    description: "Expandiendo nuestra estética clásica del under a nuevos horizontes visuales. Arraigada en la expresión cruda, esta cápsula introduce capas complejas y dimensiones variadas a nuestra identidad establecida. Ruido puro.",
+    folder: "drop2",
     lookbook: [
       { file: "foto (1).webp", title: "EXTASYS", designers: "Javier Almiron" },
       { file: "foto (2).webp", title: "HAMBRE 2", designers: "Juan Francisco Arias" },
@@ -75,15 +75,15 @@ const collections = [
       { file: "foto (21).webp", title: "EXTASYS Alt", designers: "Javier Almiron" },
     ]
   },
-  { 
-    id: 3, 
-    name: "DROP 3", 
-    season: "SS25", 
-    pieces: 40, 
+  {
+    id: 3,
+    name: "DROP 3",
+    season: "SS25",
+    pieces: 40,
     img: drop3,
     logo: "/drop3/foto (28).webp",
     description: "Para este drop ya teníamos la confianza para romper nuestro propio molde. Dejamos entrar colores vibrantes, texturas 3D y una mezcla de influencias globales y locales. Un caos visual y distintas estéticas que, de alguna manera, se llevan perfecto entre sí.",
-    folder: "drop3", 
+    folder: "drop3",
     lookbook: [
       { file: "foto (1).webp", title: "OKUPAS", designers: "Javier Almiron" },
       { file: "foto (2).webp", title: "RAVE", designers: "Juan Francisco Arias" },
@@ -127,15 +127,15 @@ const collections = [
       { file: "foto (40).webp", title: "Tres cabezas glitch (concepto)", designers: "Juan Francisco Arias" },
     ]
   },
-  { 
-    id: 4, 
-    name: "DROP 4 (Unreleased)", 
-    season: "SS26", 
-    pieces: 11, 
+  {
+    id: 4,
+    name: "DROP 4 (Unreleased)",
+    season: "SS26",
+    pieces: 11,
     img: verano2026,
     logo: "/verano2026/foto (11).webp",
-    description: "Un cambio de frecuencia total. Nos alejamos de las gráficas planas y exploramos el realismo fotográfico, rostros realistas y texturas crudas sin editar. Al mismo tiempo, esta frecuencia fue el campo de prueba para conceptos inéditos de Verano de 2026, como nuestras primeras camisas clásicas con gráficas más simples. Aunque el drop veraniego no pudo realizarse, estas señales sobrevivieron al ruido y quedaron como parte de nuestro archivo más crudo.", 
-    folder: "verano2026", 
+    description: "Un cambio de frecuencia total. Nos alejamos de las gráficas planas y exploramos el realismo fotográfico, rostros realistas y texturas crudas sin editar. Al mismo tiempo, esta frecuencia fue el campo de prueba para conceptos inéditos de Verano de 2026, como nuestras primeras camisas clásicas con gráficas más simples. Aunque el drop veraniego no pudo realizarse, estas señales sobrevivieron al ruido y quedaron como parte de nuestro archivo más crudo.",
+    folder: "verano2026",
     lookbook: [
       { file: "foto (1).webp", title: "CONCEPTO 1", designers: "Facundo Luis Coppa" },
       { file: "foto (2).webp", title: "CCNCEPTO 2", designers: "Facundo Luis Coppa" },
@@ -147,7 +147,7 @@ const collections = [
       { file: "foto (8).webp", title: "Mockup verano 3" },
       { file: "foto (9).webp", title: "Mockup verano 4", designers: "Javier Almiron - Lucas Nicolas Bengochea" },
       { file: "foto (10).webp", title: "Mockup verano 5" },
-      
+
     ]
   },
 ];
@@ -175,7 +175,7 @@ export default function CollectionsSection() {
   return (
     <section className="min-h-screen py-32 px-6 md:px-16">
       <div className="max-w-6xl mx-auto">
-        
+
         <AnimatePresence mode="wait">
           {!activeCollection ? (
             /* VISTA 1: LISTA DE COLECCIONES */
@@ -190,9 +190,9 @@ export default function CollectionsSection() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="font-serif text-5xl md:text-7xl text-foreground mb-16"
+                className="font-hit-me-punk text-5xl md:text-7xl text-foreground mb-16 tracking-wider"
               >
-                Colecciones
+                colecciones
               </motion.h2>
 
               {collections.map((col, i) => (
@@ -212,13 +212,13 @@ export default function CollectionsSection() {
                         className="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"
                       />
-                      
+
                       {/* ACÁ VUELVE EL RECUADRO DEL LOGO */}
                       <div className="absolute bottom-4 right-4 z-10 w-[120px] h-[80px] flex items-center justify-center bg-background/40 backdrop-blur-sm border border-foreground/20 p-2">
                         {col.logo ? (
-                          <img 
-                            src={col.logo} 
-                            alt={`Logo ${col.name}`} 
+                          <img
+                            src={col.logo}
+                            alt={`Logo ${col.name}`}
                             className="w-full h-full object-contain"
                             loading="lazy"
                           />
@@ -226,20 +226,20 @@ export default function CollectionsSection() {
                           <span className="font-mono text-[10px] text-foreground/50 tracking-wider">LOGO HERE</span>
                         )}
                       </div>
-                      
+
                     </div>
 
                     {/* Info */}
                     <div className="py-8">
                       <div className="font-mono-tight text-muted-foreground mb-4">{col.season} — {col.pieces} PIECES</div>
                       <h3 className="font-serif text-4xl md:text-6xl text-foreground mb-6 leading-none">{col.name}</h3>
-                      
+
                       {/* ACÁ ESTÁ LA MAGIA, AHORA ES DINÁMICO */}
                       <p className="text-muted-foreground text-sm max-w-sm leading-relaxed mb-8">
                         {col.description}
                       </p>
-                      
-                      <button 
+
+                      <button
                         onClick={() => setActiveCollection(col)}
                         className="border border-foreground/40 px-8 py-3 font-mono-tight text-foreground hover:bg-foreground hover:text-background transition-all duration-200 tracking-wider"
                       >
@@ -252,7 +252,7 @@ export default function CollectionsSection() {
               ))}
             </motion.div>
           ) : (
-            
+
             /* VISTA 2: EL LOOKBOOK CON METADATA TIPO GALERÍA */
             <motion.div
               key="lookbook"
@@ -261,7 +261,7 @@ export default function CollectionsSection() {
               exit={{ opacity: 0 }}
               className="max-w-4xl mx-auto"
             >
-              <button 
+              <button
                 onClick={() => setActiveCollection(null)}
                 className="mb-12 font-mono-tight text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
               >
@@ -279,10 +279,10 @@ export default function CollectionsSection() {
               <div className="flex flex-col items-center gap-32">
                 {activeCollection.lookbook.map((item, index) => {
                   const src = `/${activeCollection.folder}/${item.file}`;
-                  
+
                   return (
-                    <motion.div 
-                      key={index} 
+                    <motion.div
+                      key={index}
                       initial={{ opacity: 0, y: 40 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-100px" }}
@@ -299,7 +299,7 @@ export default function CollectionsSection() {
                           loading="lazy"
                         />
                       </picture>
-                      
+
                       {/* ACÁ ESTÁ LA MAGIA: El bloque de texto estilo Galería */}
                       <div className="mt-8 text-center w-full max-w-xl border-t border-foreground/20 pt-6">
                         <h4 className="font-serif text-2xl md:text-3xl text-foreground tracking-wide mb-2 uppercase">

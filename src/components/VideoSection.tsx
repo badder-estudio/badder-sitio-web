@@ -67,20 +67,22 @@ export default function VideoSection() {
   return (
     <section className="min-h-screen py-32 px-6 md:px-16">
       <div className="max-w-6xl mx-auto">
-        <div className="font-mono-tight text-muted-foreground mb-2">Videos</div>
-        <div className="flex items-end justify-between mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-serif text-5xl md:text-7xl text-foreground"
-          >
-            Archivo de Video
-          </motion.h2>
-          <span className="font-mono-tight text-muted-foreground hidden md:block">
-            {String(videos.length).padStart(2, "0")} ENTRIES
-          </span>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="font-mono-tight text-muted-foreground mb-2">Videos</div>
+          <div className="flex items-end justify-between mb-16">
+            <h2 className="font-serif text-5xl md:text-7xl text-foreground">
+              Archivo de Video
+            </h2>
+            <span className="font-mono-tight text-muted-foreground hidden md:block">
+              {String(videos.length).padStart(2, "0")} ENTRIES
+            </span>
+          </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
           {videos.map((v, i) => (

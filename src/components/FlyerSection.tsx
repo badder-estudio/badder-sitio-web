@@ -1,15 +1,6 @@
 import { motion } from "framer-motion";
 const flyers = [
   { 
-    id: 1, 
-    title: "BADDER SHOWCASE - TOM",
-    designer: "Lucas Nicolas Bengochea",  
-    date: "2024", 
-    type: "MOTION", // Le ponemos MOTION a los videos
-    thumb: "https://img.youtube.com/vi/u4OHM6iSZHc/maxresdefault.jpg", // La miniatura (podés usar la de YouTube o una tuya)
-    link: "https://www.youtube.com/shorts/u4OHM6iSZHc" // Link al video
-  },
-  { 
     id: 2, 
     title: "BADDER SHOWCASE - TOM", 
     designer: "Lucas Nicolas Bengochea",  
@@ -17,15 +8,6 @@ const flyers = [
     type: "STATIC", // Le ponemos STATIC a los flyers comunes
     thumb: "/flyers/foto 1.webp", 
     link: "/flyers/foto 1.webp" // Si es estático, que el link abra la imagen en grande
-  },
-  { 
-    id: 3, 
-    title: "EMERGENT X BADDER",
-    designer: "Lucas Nicolas Bengochea",  
-    date: "2024", 
-    type: "MOTION", 
-    thumb: "https://img.youtube.com/vi/hDdVop4HASI/maxresdefault.jpg", 
-    link: "https://www.youtube.com/shorts/hDdVop4HASI" 
   },
   { 
     id: 4, 
@@ -37,15 +19,6 @@ const flyers = [
     link: "/flyers/foto 2.webp" 
   },
   { 
-    id: 5, 
-    title: "BOOTLEG SESSION PROMO",
-    designer: "Nahuel Matias Bengochea - Lucas Nicolas Bengochea",  
-    date: "2024", 
-    type: "MOTION", 
-    thumb: "https://img.youtube.com/vi/vspTa2EnaMk/maxresdefault.jpg", 
-    link: "https://www.youtube.com/shorts/vspTa2EnaMk" 
-  },
-  { 
     id: 6, 
     title: "LEVELS",
     designer: "Lucas Nicolas Bengochea",  
@@ -53,15 +26,6 @@ const flyers = [
     type: "STATIC", 
     thumb: "/flyers/foto 3.webp", 
     link: "/flyers/foto 3.webp" 
-  },
-  { 
-    id: 7, 
-    title: "ROSSET CLUB",
-    designer: "Lucas Nicolas Bengochea",  
-    date: "2025", 
-    type: "MOTION", 
-    thumb: "https://img.youtube.com/vi/5J9-T1h2cMA/maxresdefault.jpg", 
-    link: "https://www.youtube.com/shorts/5J9-T1h2cMA" 
   },
   { 
     id: 8, 
@@ -98,15 +62,6 @@ const flyers = [
     type: "STATIC", 
     thumb: "/flyers/foto 7.webp", 
     link: "/flyers/foto 7.webp" 
-  },
-  { 
-    id: 12, 
-    title: "URIEL GALEANO - YOU LOOK AT ME (ORIGINAL MIX) VISUAL CONCEPT",
-    designer: "Lucas Nicolas Bengochea", 
-    date: "2024", 
-    type: "MOTION", 
-    thumb: "https://img.youtube.com/vi/DpxjA5v0SuM/maxresdefault.jpg", 
-    link: "https://www.youtube.com/watch?v=DpxjA5v0SuM" 
   },
 ];
 
@@ -162,14 +117,6 @@ export default function FlyerSection() {
                   className="w-full h-full object-cover transition-all duration-500"
                 />
                 
-                {/* Overlay con icono de Play SOLO si es MOTION */}
-                {f.type === "MOTION" && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <div className="w-12 h-12 flex items-center justify-center border border-foreground/50 rounded-full bg-background/20 backdrop-blur-sm">
-                      <div className="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-foreground ml-1" />
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* METADATA: Estilo Galería / Lookbook */}

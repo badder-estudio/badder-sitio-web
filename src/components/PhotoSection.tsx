@@ -171,7 +171,7 @@ export default function PhotoSection() {
                       <img
                         src={event.coverSrc}
                         alt={event.coverTitle}
-                        className="w-full object-cover group-hover:contrast-[1.3] group-hover:brightness-110 transition-all duration-300 opacity-80 group-hover:opacity-100"
+                        className="w-full object-cover transition-all duration-300"
                       />
                       <div className="absolute top-4 -right-1 writing-mode-vertical">
                         <span
@@ -206,7 +206,7 @@ export default function PhotoSection() {
 
               {/* Título y Metadata del Evento */}
               <div className="mb-16 text-center md:text-left border-b border-border pb-8">
-                <h2 className="font-serif text-5xl md:text-7xl text-foreground mb-4 uppercase tracking-wider">
+                <h2 className="font-serif text-5xl md:text-7xl text-foreground mb-4 tracking-wider">
                   {activeEvent.title}
                 </h2>
                 <div className="font-mono-tight text-muted-foreground text-sm uppercase tracking-[0.2em] flex flex-col gap-1">
